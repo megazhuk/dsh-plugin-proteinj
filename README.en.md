@@ -113,6 +113,24 @@ The plugin is distributed through this repository; an npm installation is not re
 
 The plugin is installed for the whole profile: its button and global templates are available in every chat of that profile. Template visibility and injection ownership still follow the `Global` / `Workspace` / `Session` scope.
 
+### Install with `dsh plugin add`
+
+The package is already a DSH bundle: its `package.json` declares `dsh.bundle.patch` pointing to `cordis.patch.yml`, and the patch adds the plugin row. With the DSH CLI available, install it into a profile:
+
+```sh
+dsh plugin --profile <profile> add github:megazhuk/dsh-plugin-proteinj
+```
+
+`<profile>` is the target profile name (for example, `desktop`). For the Desktop profile, fully quit the app before running the command; the profile must already have been created by at least one launch. The `--profile` option goes before `add`.
+
+A local checkout can be installed from the directory containing the repository folder:
+
+```sh
+dsh plugin --profile <profile> add ./dsh-plugin-proteinj
+```
+
+The GitHub install uses the committed `client/client.js`; no build runs during installation. To pin a specific commit, append it to the address: `github:megazhuk/dsh-plugin-proteinj#<commit>`. To remove the plugin from the profile: `dsh plugin --profile <profile> remove dsh-plugin-proteinj`. Start or restart DSH after changing the profile.
+
 ### Install with an agent
 
 If an AI agent working inside DSH has the `plugin_manager` tool, give it this request:
