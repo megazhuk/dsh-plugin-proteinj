@@ -1,0 +1,71 @@
+{
+  "name": "dsh-plugin-proteinj",
+  "version": "0.1.0",
+  "description": "PROTEINJ — prompt templates and scheduled prompt injections for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "PROTEINJ contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/megazhuk/dsh-plugin-proteinj.git"
+  },
+  "homepage": "https://github.com/megazhuk/dsh-plugin-proteinj#readme",
+  "bugs": {
+    "url": "https://github.com/megazhuk/dsh-plugin-proteinj/issues"
+  },
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client/src",
+    "client/client.js",
+    "scripts",
+    "test",
+    "docs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2",
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "check": "node --check index.js && node --check lib/time.js && node --check client/client.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "prompt-templates",
+    "prompt-injections",
+    "automation"
+  ],
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  }
+}
