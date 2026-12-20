@@ -122,7 +122,7 @@ PROTEINJ добавляет кнопку **«Шаблоны»** рядом с п
 dsh plugin --profile <profile> add dsh-plugin-proteinj
 ```
 
-Можно установить конкретную версию (`dsh-plugin-proteinj@0.1.1`), напрямую с GitHub (`github:megazhuk/dsh-plugin-proteinj`) или из локальной копии, находясь в каталоге с репозиторием:
+Можно установить конкретную версию (`dsh-plugin-proteinj@0.1.2`), напрямую с GitHub (`github:megazhuk/dsh-plugin-proteinj`) или из локальной копии, находясь в каталоге с репозиторием:
 
 ```sh
 dsh plugin --profile <profile> add ./dsh-plugin-proteinj
@@ -138,7 +138,7 @@ dsh plugin --profile <profile> add ./dsh-plugin-proteinj
 
 ```text
 Установи DSH-плагин PROTEINJ из npm в мой активный профиль.
-1. Через plugin_manager выполни install_bundle с target "dsh-plugin-proteinj@0.1.1".
+1. Через plugin_manager выполни install_bundle с target "dsh-plugin-proteinj@0.1.2".
 2. Проверь результат установки: application должен быть "applied" (если есть
    nextStep, выполни его). Если страница DSH уже открыта и кнопка «Шаблоны»
    не появилась, попроси меня обновить страницу через Ctrl+R.

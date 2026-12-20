@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-proteinj",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "PROTEINJ — prompt templates and scheduled prompt injections for DeepSeek Harness.",
   "license": "MIT",
   "author": "PROTEINJ contributors",
@@ -35,7 +35,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
-    "README.ru.md",
+    "README_RU.md",
     "LICENSE"
   ],
   "dsh": {

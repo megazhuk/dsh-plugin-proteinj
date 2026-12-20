@@ -7,7 +7,7 @@
 
 **PROmpt TEmplates and INJections** — a prompt-template library with scheduled prompt injections for DeepSeek Harness.
 
-**English** · [Русский](README.ru.md)
+**English** · [Русский](README_RU.md)
 
 <p align="center">
   <img src="docs/02-templates-menu.jpg" width="430" alt="PROTEINJ menu: Global, Workspace and Session scopes, a template folder, favorites, active injections, history and settings">
@@ -122,7 +122,7 @@ The package is a DSH bundle: its `package.json` declares `dsh.bundle.patch` poin
 dsh plugin --profile <profile> add dsh-plugin-proteinj
 ```
 
-You can install a specific version (`dsh-plugin-proteinj@0.1.1`), install directly from GitHub (`github:megazhuk/dsh-plugin-proteinj`), or install a local checkout from the directory containing it:
+You can install a specific version (`dsh-plugin-proteinj@0.1.2`), install directly from GitHub (`github:megazhuk/dsh-plugin-proteinj`), or install a local checkout from the directory containing it:
 
 ```sh
 dsh plugin --profile <profile> add ./dsh-plugin-proteinj
@@ -138,7 +138,7 @@ If an AI agent working inside DSH has the `plugin_manager` tool, give it this re
 
 ```text
 Install the PROTEINJ DSH plugin from npm into my active profile.
-1. Use plugin_manager action "install_bundle" with target "dsh-plugin-proteinj@0.1.1".
+1. Use plugin_manager action "install_bundle" with target "dsh-plugin-proteinj@0.1.2".
 2. Check the installation result: application must be "applied" (if there is a
    nextStep, perform it). If the DSH page is already open and the Templates
    button has not appeared, ask me to reload the page with Ctrl+R.
