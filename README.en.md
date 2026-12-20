@@ -1,6 +1,7 @@
 # PROTEINJ
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-plugin-proteinj.svg)](https://www.npmjs.com/package/dsh-plugin-proteinj)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x-4c6ef5.svg)](#compatibility)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-3c873a.svg)](#development)
 
@@ -97,7 +98,7 @@ A **turn** is a completed conversation turn, not an individual tool call. Messag
 - Node.js is not needed for normal installation: the ready-built `client/client.js` is included in the repository.
 - Rebuilding and tests require **Node.js 22+**.
 
-The plugin is distributed through this repository; an npm installation is not required.
+The package is published to npm as **`dsh-plugin-proteinj`**; it can also be installed from GitHub or a local checkout.
 
 ## Installation
 
@@ -115,44 +116,43 @@ The plugin is installed for the whole profile: its button and global templates a
 
 ### Install with `dsh plugin add`
 
-The package is already a DSH bundle: its `package.json` declares `dsh.bundle.patch` pointing to `cordis.patch.yml`, and the patch adds the plugin row. With the DSH CLI available, install it into a profile:
+The package is a DSH bundle: its `package.json` declares `dsh.bundle.patch` pointing to `cordis.patch.yml`, and the patch adds the plugin row. With the DSH CLI available, install the package from npm:
 
 ```sh
-dsh plugin --profile <profile> add github:megazhuk/dsh-plugin-proteinj
+dsh plugin --profile <profile> add dsh-plugin-proteinj
 ```
 
-`<profile>` is the target profile name (for example, `desktop`). For the Desktop profile, fully quit the app before running the command; the profile must already have been created by at least one launch. The `--profile` option goes before `add`.
-
-A local checkout can be installed from the directory containing the repository folder:
+You can install a specific version (`dsh-plugin-proteinj@0.1.0`), install directly from GitHub (`github:megazhuk/dsh-plugin-proteinj`), or install a local checkout from the directory containing it:
 
 ```sh
 dsh plugin --profile <profile> add ./dsh-plugin-proteinj
 ```
 
-The GitHub install uses the committed `client/client.js`; no build runs during installation. To pin a specific commit, append it to the address: `github:megazhuk/dsh-plugin-proteinj#<commit>`. To remove the plugin from the profile: `dsh plugin --profile <profile> remove dsh-plugin-proteinj`. Start or restart DSH after changing the profile.
+`<profile>` is the target profile name (for example, `desktop`). For the Desktop profile, fully quit the app before running the command; the profile must already have been created by at least one launch. The `--profile` option goes before `add`.
+
+The npm package and repository already contain the built `client/client.js`; no build runs during installation. To pin the GitHub install to a specific commit, append it to the address: `github:megazhuk/dsh-plugin-proteinj#<commit>`. To remove the plugin from the profile: `dsh plugin --profile <profile> remove dsh-plugin-proteinj`. Start or restart DSH after changing the profile.
 
 ### Install with an agent
 
 If an AI agent working inside DSH has the `plugin_manager` tool, give it this request:
 
 ```text
-Install the PROTEINJ DSH plugin from https://github.com/megazhuk/dsh-plugin-proteinj into my active profile.
-
-1. Clone the repository into a separate working folder. Do not edit the profile's
-   package.json or cordis.patch.yml by hand.
-2. Make sure client/client.js is present. If you changed the sources or want to
-   reproduce the build, run in the plugin folder: npm ci, npm run build,
-   npm run check, npm test.
-3. Install the bundle with plugin_manager: action "install_bundle", target —
-   the absolute path to the dsh-plugin-proteinj folder.
-4. Check the installation result: application must be "applied" (if there is a
+Install the PROTEINJ DSH plugin from npm into my active profile.
+1. Use plugin_manager action "install_bundle" with target "dsh-plugin-proteinj@0.1.0".
+2. Check the installation result: application must be "applied" (if there is a
    nextStep, perform it). If the DSH page is already open and the Templates
    button has not appeared, ask me to reload the page with Ctrl+R.
-5. Verify that a Templates button has appeared in the message-field toolbar
+3. Verify that a Templates button has appeared in the message-field toolbar
    and that its menu opens.
+
+If the npm install is unavailable, you can install from the sources:
+https://github.com/megazhuk/dsh-plugin-proteinj — clone the repository, make
+sure client/client.js is present (if needed: npm ci, npm run build,
+npm run check, npm test), then install the bundle with plugin_manager
+(action "install_bundle") using the absolute path to the folder.
 ```
 
-If the agent does not have `plugin_manager`, it must not edit profile files manually. It can clone the repository, build the client if needed, report the absolute folder path, and install that folder through **DSH → Plugins → Add plugin**.
+If the agent does not have `plugin_manager`, it must not edit profile files manually. Ask it to install the package through **DSH → Plugins → Add plugin**; installing from sources additionally requires a repository clone.
 
 ## How to use
 

@@ -13,7 +13,9 @@
     "url": "https://github.com/megazhuk/dsh-plugin-proteinj/issues"
   },
   "type": "module",
-  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client/client.js",

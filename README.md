@@ -1,6 +1,7 @@
 # PROTEINJ
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-plugin-proteinj.svg)](https://www.npmjs.com/package/dsh-plugin-proteinj)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x-4c6ef5.svg)](#совместимость)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-3c873a.svg)](#разработка)
 
@@ -97,7 +98,7 @@ PROTEINJ добавляет кнопку **«Шаблоны»** рядом с п
 - Для обычной установки Node.js не нужен: готовая сборка `client/client.js` уже лежит в репозитории.
 - Для пересборки и тестов нужен **Node.js 22+**.
 
-Плагин распространяется через этот репозиторий; установка из npm не требуется.
+Пакет опубликован в npm как **`dsh-plugin-proteinj`**; его также можно установить с GitHub или из локальной копии.
 
 ## Установка
 
@@ -115,44 +116,43 @@ PROTEINJ добавляет кнопку **«Шаблоны»** рядом с п
 
 ### Установка через `dsh plugin add`
 
-Плагин уже оформлен как DSH bundle: в `package.json` поле `dsh.bundle.patch` указывает на `cordis.patch.yml`, а патч добавляет строку плагина. Если DSH CLI доступен, плагин можно установить в профиль так:
+Плагин оформлен как DSH bundle: в `package.json` поле `dsh.bundle.patch` указывает на `cordis.patch.yml`, а патч добавляет строку плагина. Если DSH CLI доступен, установите пакет из npm:
 
 ```sh
-dsh plugin --profile <profile> add github:megazhuk/dsh-plugin-proteinj
+dsh plugin --profile <profile> add dsh-plugin-proteinj
 ```
 
-`<profile>` — имя нужного профиля (например, `desktop`). Для профиля Desktop полностью закройте приложение перед командой; профиль должен быть уже создан хотя бы одним запуском. Опция `--profile` ставится до `add`.
-
-Локальная копия устанавливается из каталога, где лежит папка репозитория:
+Можно установить конкретную версию (`dsh-plugin-proteinj@0.1.0`), напрямую с GitHub (`github:megazhuk/dsh-plugin-proteinj`) или из локальной копии, находясь в каталоге с репозиторием:
 
 ```sh
 dsh plugin --profile <profile> add ./dsh-plugin-proteinj
 ```
 
-При установке с GitHub используется уже готовый `client/client.js`; сборка при установке не запускается. Для привязки к конкретному коммиту добавьте его к адресу: `github:megazhuk/dsh-plugin-proteinj#<commit>`. Удалить плагин из профиля: `dsh plugin --profile <profile> remove dsh-plugin-proteinj`. После изменения профиля запустите или перезапустите DSH.
+`<profile>` — имя нужного профиля (например, `desktop`). Для профиля Desktop полностью закройте приложение перед командой; профиль должен быть уже создан хотя бы одним запуском. Опция `--profile` ставится до `add`.
+
+В npm-пакете и репозитории уже есть готовый `client/client.js`; сборка при установке не запускается. Для привязки GitHub-установки к конкретному коммиту добавьте его к адресу: `github:megazhuk/dsh-plugin-proteinj#<commit>`. Удалить плагин из профиля: `dsh plugin --profile <profile> remove dsh-plugin-proteinj`. После изменения профиля запустите или перезапустите DSH.
 
 ### Установка агентом
 
 Если установку выполняет AI-агент внутри DSH с инструментом `plugin_manager`, передайте ему такой запрос:
 
 ```text
-Установи DSH-плагин PROTEINJ из https://github.com/megazhuk/dsh-plugin-proteinj в мой активный профиль.
-
-1. Склонируй репозиторий в отдельную рабочую папку. Не редактируй package.json и
-   cordis.patch.yml профиля вручную.
-2. Убедись, что client/client.js на месте. Если ты менял исходники или хочешь
-   воспроизвести сборку, выполни в папке плагина: npm ci, npm run build,
-   npm run check, npm test.
-3. Установи bundle через plugin_manager: action "install_bundle", target —
-   абсолютный путь к папке dsh-plugin-proteinj.
-4. Проверь результат установки: application должен быть "applied" (если есть
+Установи DSH-плагин PROTEINJ из npm в мой активный профиль.
+1. Через plugin_manager выполни install_bundle с target "dsh-plugin-proteinj@0.1.0".
+2. Проверь результат установки: application должен быть "applied" (если есть
    nextStep, выполни его). Если страница DSH уже открыта и кнопка «Шаблоны»
    не появилась, попроси меня обновить страницу через Ctrl+R.
-5. Проверь, что в панели инструментов поля ввода появилась кнопка «Шаблоны»
+3. Проверь, что в панели инструментов поля ввода появилась кнопка «Шаблоны»
    и открывается меню.
+
+Если установка из npm недоступна, можно установить из исходников:
+https://github.com/megazhuk/dsh-plugin-proteinj — склонируй репозиторий,
+убедись, что client/client.js на месте (при необходимости: npm ci,
+npm run build, npm run check, npm test), затем установи bundle через
+plugin_manager (action "install_bundle") с абсолютным путём к папке.
 ```
 
-Если у агента нет `plugin_manager`, он не должен вручную менять файлы профиля. В этом случае достаточно клонировать репозиторий, при необходимости собрать клиент, сообщить абсолютный путь к папке и установить её через **DSH → Плагины → Добавить плагин**.
+Если у агента нет `plugin_manager`, он не должен вручную менять файлы профиля. В этом случае попросите его установить пакет через **DSH → Плагины → Добавить плагин**; для установки из исходников понадобится клон репозитория.
 
 ## Как пользоваться
 
