@@ -2,252 +2,252 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![npm](https://img.shields.io/npm/v/dsh-plugin-proteinj.svg)](https://www.npmjs.com/package/dsh-plugin-proteinj)
-[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x-4c6ef5.svg)](#совместимость)
-[![Node.js](https://img.shields.io/badge/Node.js-22%2B-3c873a.svg)](#разработка)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x-4c6ef5.svg)](#compatibility)
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-3c873a.svg)](#development)
 
-**PROmpt TEmplates and INJections** — библиотека шаблонов промптов и запланированных инъекций для DeepSeek Harness.
+**PROmpt TEmplates and INJections** — a prompt-template library with scheduled prompt injections for DeepSeek Harness.
 
-**Русский** · [English](README.en.md)
+**English** · [Русский](README.ru.md)
 
 <p align="center">
-  <img src="docs/02-templates-menu.jpg" width="430" alt="Меню PROTEINJ: области Global, Workspace и Session, папка с шаблонами, избранное, запущенные инъекции, история и настройки">
+  <img src="docs/02-templates-menu.jpg" width="430" alt="PROTEINJ menu: Global, Workspace and Session scopes, a template folder, favorites, active injections, history and settings">
 </p>
-<p align="center"><sub>Меню «Шаблоны»: области, папки, избранное и быстрый доступ к инъекциям.</sub></p>
+<p align="center"><sub>The Templates menu: scopes, folders, favorites and quick access to injections.</sub></p>
 
-PROTEINJ добавляет кнопку **«Шаблоны»** рядом с полем ввода. Шаблон можно вставить в черновик, отправить вручную или запланировать автоматическую отправку в конкретный диалог — по времени или по завершённым ходам.
+PROTEINJ adds a **Templates** button beside the message field. A template can be inserted into the draft, sent manually, or scheduled to run automatically in a specific chat — by time or by completed turns.
 
-> Неофициальный open-source плагин сообщества, не связанный с DeepSeek. Перед использованием автоматических инъекций прочитайте раздел [«Приватность и ограничения»](#приватность-и-ограничения).
+> A community-made, unofficial open-source plugin, not affiliated with DeepSeek. Read [Privacy and limitations](#privacy-and-limitations) before using automatic injections.
 
-**Разделы:** [Скриншоты](#скриншоты) · [Возможности](#возможности) · [Установка](#установка) · [Как пользоваться](#как-пользоваться) · [Отсчёт и управление](#карточка-отсчёта-и-управление) · [Ограничения](#приватность-и-ограничения) · [Разработка](#разработка) · [Лицензия](#лицензия)
+**Sections:** [Screenshots](#screenshots) · [Features](#features) · [Installation](#installation) · [How to use](#how-to-use) · [Countdown and controls](#countdown-card-and-controls) · [Limitations](#privacy-and-limitations) · [Development](#development) · [License](#license)
 
-## Быстрый старт
+## Quick start
 
-1. [Установите плагин](#установка) и обновите страницу DSH, если кнопка ещё не появилась.
-2. Нажмите **«Шаблоны»** над полем ввода и создайте шаблон или откройте существующий.
-3. Нажмите иконку календаря у шаблона, выберите расписание и сохраните его.
-4. Над полем ввода появится карточка с обратным отсчётом. Управляйте инъекцией прямо из неё.
+1. [Install the plugin](#installation) and reload the DSH page if the button has not appeared yet.
+2. Click **Templates** above the message field and create a template or open an existing one.
+3. Click the calendar icon on the template, choose a schedule, and save it.
+4. A countdown card appears above the message field. Control the injection from that card.
 
-## Скриншоты
+## Screenshots
 
-<p align="center"><sub>Тёмная тема DSH, русский интерфейс. Красные стрелки показывают нужные элементы.</sub></p>
+<p align="center"><sub>DSH dark theme, Russian UI. Red arrows indicate the relevant controls.</sub></p>
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/01-templates-button.jpg" width="360" alt="Кнопка «Шаблоны» над полем ввода"><br>
-      <sub><b>1.</b> Кнопка «Шаблоны» над полем ввода.</sub>
+      <img src="docs/01-templates-button.jpg" width="360" alt="Templates button above the message field"><br>
+      <sub><b>1.</b> The Templates button above the message field.</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/02-templates-menu.jpg" width="360" alt="Меню «Шаблоны»: области, папки, избранные"><br>
-      <sub><b>2.</b> Меню: области, папки и избранные.</sub>
+      <img src="docs/02-templates-menu.jpg" width="360" alt="Templates menu: scopes, folders and favorites"><br>
+      <sub><b>2.</b> The menu: scopes, folders and favorites.</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="docs/03-active-injections.jpg" width="360" alt="Раскрытый список запущенных инъекций в диалоге"><br>
-      <sub><b>3.</b> «Запущенные инъекции»: активные правила диалога.</sub>
+      <img src="docs/03-active-injections.jpg" width="360" alt="Expanded list of active injections in the chat"><br>
+      <sub><b>3.</b> Active injections: the rules of this chat.</sub>
     </td>
     <td align="center">
-      <img src="docs/04-history.jpg" width="360" alt="Быстрая история последних отправок в меню плагина"><br>
-      <sub><b>4.</b> Быстрая история последних отправок.</sub>
+      <img src="docs/04-history.jpg" width="360" alt="Quick history of recent sends in the plugin menu"><br>
+      <sub><b>4.</b> Quick history of recent sends.</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="docs/05-injection-controls.jpg" width="360" alt="Управление инъекцией: отправить сейчас, пауза, сброс, пропуск и отмена"><br>
-      <sub><b>5.</b> Управление инъекцией: отправить сейчас, пауза, сброс, пропуск и отмена.</sub>
+      <img src="docs/05-injection-controls.jpg" width="360" alt="Injection controls: send now, pause, reset, skip and cancel"><br>
+      <sub><b>5.</b> Injection controls: send now, pause, reset, skip and cancel.</sub>
     </td>
     <td align="center">
-      <img src="docs/06-injected-message.jpg" width="360" alt="Сообщение, отправленное инъекцией, с плашкой PROTEINJ"><br>
-      <sub><b>6.</b> Сообщение, отправленное инъекцией, с плашкой PROTEINJ.</sub>
+      <img src="docs/06-injected-message.jpg" width="360" alt="A message sent by an injection with the PROTEINJ badge"><br>
+      <sub><b>6.</b> A message sent by an injection with the PROTEINJ badge.</sub>
     </td>
   </tr>
 </table>
 
-## Возможности
+## Features
 
-- **Три области шаблонов.** `Global` видна во всех диалогах, `Workspace` — в диалогах текущего воркспейса, `Session` — только в одном выбранном диалоге.
-- **Папки и избранное.** Плоские папки можно создавать, переименовывать, сортировать и удалять. Звезда добавляет шаблон в «Избранные» и окрашена в цвет области.
-- **Короткое и полное название.** В списках показывается короткое название, агенту отправляется полный текст шаблона.
-- **Редактор шаблонов.** Цвет, шрифт и область; кнопка «Сгенерировать» предлагает короткое название по полному тексту.
-- **Ручная работа.** Вставка полного текста в черновик не отправляет сообщение; клик по короткому названию отправляет шаблон в текущий диалог сразу. Если агент занят, сообщение встаёт в очередь.
-- **Автоматические инъекции.** Одноразовые и циклические расписания по времени или по завершённым ходам. Правило всегда относится к одному диалогу, даже если шаблон глобальный.
-- **Карточка ближайших инъекций.** В свёрнутом виде показывает ближайшую временную и ближайшую шаговую инъекции; стрелка раскрывает полный список. За 60 секунд до отправки появляется мини-прогрессбар, а за пять ходов — шаговые кружки. Числовой отсчёт можно скрыть одним кликом.
-- **Пауза, сброс и пропуск.** Остаток времени или ходов можно заморозить, сбросить цикл или пропустить следующий с учётом остатка. Всё управление — прямо в панели.
-- **История и переход к сообщению.** Быстрый список последних отправок, подробный журнал с поиском и фильтрами, снимок отправленного текста. Клик по записи открывает диалог и подсвечивает нужную реплику.
-- **Настройки.** Подтверждение мгновенной отправки, показ плашки PROTEINJ и карточки отсчёта, управление папками и очистка истории. Плашку и карточку можно скрыть и вернуть.
-- **Русский и английский интерфейс.** Язык текстов плагина следует настройке языка DSH; содержимое ваших шаблонов не переводится.
-- **Темы DSH.** Цвета поверхностей, границ, текста, фокуса и модальных окон берутся из токенов текущей темы DSH.
+- **Three template scopes.** `Global` is visible in every chat, `Workspace` in chats of the current workspace, and `Session` only in one selected chat.
+- **Folders and favorites.** Flat folders can be created, renamed, reordered, and deleted. A starred template appears in Favorites and its star uses the scope color.
+- **Short and full names.** Lists show the short title; the agent receives the full template text.
+- **Template editor.** Color, font and scope; the Generate button suggests a short title from the full text.
+- **Manual actions.** Inserting the full text into the draft does not send it; clicking a short title sends it to the current chat immediately. If the agent is busy, the message is queued.
+- **Automatic injections.** One-off and repeating schedules by time or by completed turns. A rule always belongs to one chat, even when its template is global.
+- **Upcoming-injections card.** Collapsed, it shows the nearest time-based and nearest turn-based injection; the arrow expands the full list. During the last 60 seconds a tiny progress bar appears; during the last five turns, step dots do. The numeric countdown can be hidden with one click.
+- **Pause, reset and skip.** Freeze the remaining time or turns, restart the cycle, or skip the next occurrence while keeping the remainder. All controls are in the card.
+- **History and jump to message.** A quick list of recent sends, a detailed log with search and filters, and a snapshot of the sent text. Clicking an entry opens its chat and highlights the message.
+- **Settings.** Instant-send confirmation, PROTEINJ badge and countdown visibility, folder management, and history clearing. The badge and the countdown card can be hidden and restored.
+- **Russian and English UI.** Plugin text follows DSH's language setting; your template content is not translated.
+- **DSH themes.** Surfaces, borders, text, focus and modal colors come from the current DSH theme tokens.
 
-### Типы расписаний
+### Schedule types
 
-| Режим | Когда срабатывает | Повторяется |
+| Mode | When it fires | Repeats |
 |---|---|---|
-| Через N минут | один раз через N минут | нет |
-| Каждые N минут | по интервалу от момента создания или сброса | да |
-| В выбранные дату и время | один раз в указанный момент | нет |
-| Ежедневно | каждый день в `ЧЧ:ММ` в выбранном часовом поясе IANA | да |
-| Через N завершённых ходов | один раз после N ходов | нет |
-| Каждые N завершённых ходов | после каждых N ходов | да |
+| After N minutes | once after N minutes | no |
+| Every N minutes | on an interval from creation or reset | yes |
+| At a date and time | once at the selected moment | no |
+| Daily | every day at `HH:MM` in the selected IANA time zone | yes |
+| After N completed turns | once after N turns | no |
+| Every N completed turns | after every N turns | yes |
 
-**Ход (раунд)** — это завершённый ход диалога, а не вызов отдельного инструмента. Инъекции, запущенные самим плагином, в счётчик не входят; обычные сообщения пользователя и ручные отправки шаблонов — входят.
+A **turn** is a completed conversation turn, not an individual tool call. Messages injected by the plugin do not advance turn counters; ordinary user messages and manual template sends do.
 
-## Совместимость
+## Compatibility
 
-- DeepSeek Harness **`0.3.0-rc.2` … `0.3.x`** (требование `engines.dsh` в `package.json`).
-- Для обычной установки Node.js не нужен: готовая сборка `client/client.js` уже лежит в репозитории.
-- Для пересборки и тестов нужен **Node.js 22+**.
+- DeepSeek Harness **`0.3.0-rc.2` … `0.3.x`** (the `engines.dsh` requirement in `package.json`).
+- Node.js is not needed for normal installation: the ready-built `client/client.js` is included in the repository.
+- Rebuilding and tests require **Node.js 22+**.
 
-Пакет опубликован в npm как **`dsh-plugin-proteinj`**; его также можно установить с GitHub или из локальной копии.
+The package is published to npm as **`dsh-plugin-proteinj`**; it can also be installed from GitHub or a local checkout.
 
-## Установка
+## Installation
 
-1. Клонируйте репозиторий (или скачайте и распакуйте ZIP):
+1. Clone the repository (or download and unpack the ZIP):
 
    ```sh
    git clone https://github.com/megazhuk/dsh-plugin-proteinj.git
    ```
 
-2. В DSH откройте **Плагины → Добавить плагин** и укажите абсолютный путь к папке, где лежит `package.json` (обычно `…\dsh-plugin-proteinj`).
-3. После установки кнопка **«Шаблоны»** должна появиться без перезапуска DSH. Если уже открытая страница не показывает новый интерфейс, обновите её (`Ctrl+R`).
-4. Проверьте, что кнопка видна в панели инструментов поля ввода и открывает меню.
+2. In DSH, open **Plugins → Add plugin** and specify the absolute path to the folder containing `package.json` (usually `…\dsh-plugin-proteinj`).
+3. After installation, the **Templates** button should appear without restarting DSH. If the open page does not show the new interface yet, reload it (`Ctrl+R`).
+4. Verify that the button is visible in the message-field toolbar and opens its menu.
 
-Плагин устанавливается в профиль целиком: кнопка и глобальные шаблоны доступны во всех диалогах этого профиля. Видимость шаблонов и принадлежность инъекций по-прежнему определяются областью `Global` / `Workspace` / `Session`.
+The plugin is installed for the whole profile: its button and global templates are available in every chat of that profile. Template visibility and injection ownership still follow the `Global` / `Workspace` / `Session` scope.
 
-### Установка через `dsh plugin add`
+### Install with `dsh plugin add`
 
-Плагин оформлен как DSH bundle: в `package.json` поле `dsh.bundle.patch` указывает на `cordis.patch.yml`, а патч добавляет строку плагина. Если DSH CLI доступен, установите пакет из npm:
+The package is a DSH bundle: its `package.json` declares `dsh.bundle.patch` pointing to `cordis.patch.yml`, and the patch adds the plugin row. With the DSH CLI available, install the package from npm:
 
 ```sh
 dsh plugin --profile <profile> add dsh-plugin-proteinj
 ```
 
-Можно установить конкретную версию (`dsh-plugin-proteinj@0.1.0`), напрямую с GitHub (`github:megazhuk/dsh-plugin-proteinj`) или из локальной копии, находясь в каталоге с репозиторием:
+You can install a specific version (`dsh-plugin-proteinj@0.1.1`), install directly from GitHub (`github:megazhuk/dsh-plugin-proteinj`), or install a local checkout from the directory containing it:
 
 ```sh
 dsh plugin --profile <profile> add ./dsh-plugin-proteinj
 ```
 
-`<profile>` — имя нужного профиля (например, `desktop`). Для профиля Desktop полностью закройте приложение перед командой; профиль должен быть уже создан хотя бы одним запуском. Опция `--profile` ставится до `add`.
+`<profile>` is the target profile name (for example, `desktop`). For the Desktop profile, fully quit the app before running the command; the profile must already have been created by at least one launch. The `--profile` option goes before `add`.
 
-В npm-пакете и репозитории уже есть готовый `client/client.js`; сборка при установке не запускается. Для привязки GitHub-установки к конкретному коммиту добавьте его к адресу: `github:megazhuk/dsh-plugin-proteinj#<commit>`. Удалить плагин из профиля: `dsh plugin --profile <profile> remove dsh-plugin-proteinj`. После изменения профиля запустите или перезапустите DSH.
+The npm package and repository already contain the built `client/client.js`; no build runs during installation. To pin the GitHub install to a specific commit, append it to the address: `github:megazhuk/dsh-plugin-proteinj#<commit>`. To remove the plugin from the profile: `dsh plugin --profile <profile> remove dsh-plugin-proteinj`. Start or restart DSH after changing the profile.
 
-### Установка агентом
+### Install with an agent
 
-Если установку выполняет AI-агент внутри DSH с инструментом `plugin_manager`, передайте ему такой запрос:
+If an AI agent working inside DSH has the `plugin_manager` tool, give it this request:
 
 ```text
-Установи DSH-плагин PROTEINJ из npm в мой активный профиль.
-1. Через plugin_manager выполни install_bundle с target "dsh-plugin-proteinj@0.1.0".
-2. Проверь результат установки: application должен быть "applied" (если есть
-   nextStep, выполни его). Если страница DSH уже открыта и кнопка «Шаблоны»
-   не появилась, попроси меня обновить страницу через Ctrl+R.
-3. Проверь, что в панели инструментов поля ввода появилась кнопка «Шаблоны»
-   и открывается меню.
+Install the PROTEINJ DSH plugin from npm into my active profile.
+1. Use plugin_manager action "install_bundle" with target "dsh-plugin-proteinj@0.1.1".
+2. Check the installation result: application must be "applied" (if there is a
+   nextStep, perform it). If the DSH page is already open and the Templates
+   button has not appeared, ask me to reload the page with Ctrl+R.
+3. Verify that a Templates button has appeared in the message-field toolbar
+   and that its menu opens.
 
-Если установка из npm недоступна, можно установить из исходников:
-https://github.com/megazhuk/dsh-plugin-proteinj — склонируй репозиторий,
-убедись, что client/client.js на месте (при необходимости: npm ci,
-npm run build, npm run check, npm test), затем установи bundle через
-plugin_manager (action "install_bundle") с абсолютным путём к папке.
+If the npm install is unavailable, you can install from the sources:
+https://github.com/megazhuk/dsh-plugin-proteinj — clone the repository, make
+sure client/client.js is present (if needed: npm ci, npm run build,
+npm run check, npm test), then install the bundle with plugin_manager
+(action "install_bundle") using the absolute path to the folder.
 ```
 
-Если у агента нет `plugin_manager`, он не должен вручную менять файлы профиля. В этом случае попросите его установить пакет через **DSH → Плагины → Добавить плагин**; для установки из исходников понадобится клон репозитория.
+If the agent does not have `plugin_manager`, it must not edit profile files manually. Ask it to install the package through **DSH → Plugins → Add plugin**; installing from sources additionally requires a repository clone.
 
-## Как пользоваться
+## How to use
 
-### Шаблоны
+### Templates
 
-Откройте меню **«Шаблоны»**. Сверху выбирается область (`Global`, `Workspace`, `Session`), ниже — папки и раздел «Избранные». У каждого шаблона доступны:
+Open the **Templates** menu. Choose a scope (`Global`, `Workspace`, `Session`) at the top; folders and the Favorites section are below. Each template offers:
 
-| Действие | Что происходит |
+| Action | What happens |
 |---|---|
-| Клик по названию | Полный текст сразу отправляется в текущий диалог. Если агент занят — сообщение ставится в очередь. |
-| **Вставить в поле ввода** | Полный текст вставляется в позицию курсора без отправки; черновик сохраняется. |
-| **Настроить инъекцию** (календарь) | Открывается окно расписания. |
-| **Редактировать** (карандаш) | Редактор короткого названия, полного текста, цвета, шрифта и области. |
-| **В избранное** (звезда) | Добавляет или убирает шаблон из раздела «Избранные». |
+| Click its title | The full text is sent to the current chat immediately. If the agent is busy, the message is queued. |
+| **Insert into message field** | The full text is inserted at the cursor without sending; the existing draft is preserved. |
+| **Schedule injection** (calendar) | Opens the schedule dialog. |
+| **Edit** (pencil) | Opens the editor for the short title, full text, color, font and scope. |
+| **Favorite** (star) | Adds or removes the template in Favorites. |
 
-Меню работает с клавиатуры: `↑`/`↓`/`Home`/`End` двигают фокус, `→` открывает подменю, `←` возвращает к родителю, `Escape` закрывает текущий уровень. Диалоги редактора, расписания, истории и настроек удерживают фокус до закрытия.
+The menu is keyboard accessible: `↑` / `↓` / `Home` / `End` move focus, `→` opens a submenu, `←` returns to its parent, and `Escape` closes the current level. Editor, schedule, history and settings dialogs keep focus trapped until closed.
 
-### Инъекции
+### Injections
 
-1. Нажмите иконку календаря у шаблона.
-2. Выберите тип расписания и укажите параметры.
-3. Сохраните правило. Над полем ввода появится карточка с обратным отсчётом.
-4. Когда правило сработает, полный текст шаблона придёт в диалог с плашкой PROTEINJ. В истории сохранится снимок отправленного текста.
+1. Click the calendar icon on a template.
+2. Choose a schedule type and its settings.
+3. Save. A countdown card appears above the message field.
+4. When the rule fires, the full template text arrives in the chat with a PROTEINJ badge. A snapshot of the sent text is saved in History.
 
-Автоматическая отправка создаёт сообщение с отдельным `source.kind: proteinj` и не получает прав человеческого ввода; для показа в ленте плагин добавляет собственную проекцию этого источника. Ручная отправка считается обычным пользовательским вводом и тоже получает плашку PROTEINJ.
+Automatic sending creates a message with a separate `source.kind: proteinj`; it does not receive human-input privileges. The plugin renders its own presentation for that source in the feed. Manual sending is ordinary user input and also gets the PROTEINJ badge.
 
-## Карточка отсчёта и управление
+## Countdown card and controls
 
-Карточка появляется над полем ввода, только если в диалоге есть активные инъекции. В свёрнутом виде она показывает ближайшую инъекцию по времени и ближайшую по ходам; стрелка вверх раскрывает полный список.
+The card appears above the message field only when the chat has active injections. Collapsed, it shows the nearest time-based injection and the nearest turn-based injection; the up arrow expands the full list.
 
-### Время и скрытие счётчика
+### Time and hiding the countdown
 
-- Время показывается в формате **`ЧЧ:ММ:СС`**.
-- Клик по времени или по иконке часов скрывает числовой отсчёт **сразу у всех правил в панели**. Остаются только иконки. Повторный клик возвращает время. Выбор запоминается в `localStorage` браузера.
-- Скрытие числового отсчёта не скрывает срочные индикаторы: за 60 секунд до отправки и за пять ходов до неё они всё равно появляются.
-- За **60 секунд** до срабатывания вместо времени и иконки показывается мини-прогрессбар, заполняющийся к моменту отправки.
-- Для правил по ходам за **пять ходов** появляются кружки — до пяти, по одному на шаг короткого цикла. При пяти оставшихся ходах они пустые; каждый завершённый ход закрашивает следующий, так что при одном оставшемся закрашены четыре из пяти.
-- Когда правило на паузе, вместо отсчёта и индикаторов показывается статус **«Пауза»**.
+- Time is displayed as **`HH:MM:SS`**.
+- Clicking the time or its clock icon hides the numeric countdown **for all rules in the panel at once**. Only the icons remain. Click again to restore the numbers. The choice is remembered in browser `localStorage`.
+- Hiding the numeric countdown does not hide urgent indicators: they still appear during the last 60 seconds and the last five turns.
+- During the **last 60 seconds** before firing, a small progress bar replaces the time and icon and fills toward the send moment.
+- For turn-based rules, when **five turns** remain, dots appear — up to five, one per step of a short cycle. With five turns remaining they are empty; each completed turn fills the next one, so with one turn remaining four of five are filled.
+- While a rule is paused, the status **Paused** is shown instead of the countdown and indicators.
 
-### Кнопки
+### Buttons
 
-В компактной панели кнопки иконные; их названия доступны в подсказках и для экранных дикторов.
+In the compact panel the buttons are icons; their names are available in tooltips and to screen readers.
 
-| Кнопка | Что делает |
+| Button | What it does |
 |---|---|
-| **Отправить сейчас** | Досрочно запускает ближайшее срабатывание. Повторяющееся правило после этого продолжает работать по расписанию. |
-| **Пауза / Продолжить** | Замораживает остаток времени или число ходов. Правило не сработает и не потеряет место в расписании. После продолжения отсчёт идёт с того же места. Доступна всем активным инъекциям. |
-| **Сбросить** (иконка «назад») | Начинает цикл заново: интервал — с полного интервала от текущего момента; ежедневное — с ближайшего времени по расписанию; правило по ходам — с полного числа ходов; одноразовое «через N минут» — снова через N минут. На паузе меняет замороженный остаток, не снимая паузу. |
-| **Пропустить** (иконка «вперёд») | Доступна только циклическим правилам. Интервал переносится на следующий цикл с сохранением остатка (эквивалент «сброс + остаток»); к правилу по ходам добавляется полный цикл; ежедневное правило сохраняет время суток. На паузе работает с замороженным остатком. |
-| **Отменить** | Удаляет правило; DSH спрашивает подтверждение «Отменить инъекцию?». |
+| **Send now** | Fires the next occurrence early. A repeating rule keeps running on its schedule afterwards. |
+| **Pause / Resume** | Freezes the remaining time or turn count. The rule will not fire and does not lose its place in the schedule. Resume continues from the same point. Available for every active injection. |
+| **Reset** (rewind icon) | Starts the cycle again: an interval restarts at a full interval from now; a daily rule uses the nearest scheduled time; a turn-based rule restarts at the full turn count; a one-off “after N minutes” rule waits N minutes again. While paused, it changes the frozen remainder without resuming. |
+| **Skip** (forward icon) | Available only for repeating rules. An interval moves to the next cycle while keeping the remainder (equivalent to reset plus remainder); a turn-based rule adds one full cycle; a daily rule keeps the time of day. While paused, it works with the frozen remainder. |
+| **Cancel** | Deletes the rule; DSH asks to confirm “Cancel injection?”. |
 
-Кнопка **«Сбросить»** не показывается у одноразовых правил «в точное время» и «через N ходов»: у них нет повторяемого цикла для сброса. Кнопки **«Пропустить»** у одноразовых правил нет.
+**Reset** is not shown for one-off rules scheduled for an exact time or for N turns: they have no repeating cycle to reset. **Skip** is not available for one-off rules either.
 
-## Важные детали работы
+## Important details
 
-- Если DSH закрыт, инъекции не выполняются. После запуска циклическое правило не отправляет пачку пропущенных сообщений, а переходит к следующему будущему срабатыванию. Одноразовое правило, чей срок прошёл более чем на 90 секунд, помечается как пропущенное; если DSH запустился в пределах 90 секунд после срока, отправка ещё состоится.
-- Доставка имеет характер **at-most-once**: автоматического повтора нет. Если процесс DSH аварийно завершился между сдвигом правила и принятием сообщения агентом, конкретное срабатывание может потеряться.
-- Если ежедневное время попадает в несуществующий интервал перехода на летнее время (DST gap), оно сдвигается вперёд до ближайшего допустимого локального времени.
-- Активное правило нельзя отредактировать на месте: сначала отмените его, затем создайте новое.
-- Один шаблон может иметь только одно правило в одном диалоге. В другом диалоге для того же шаблона можно создать отдельное правило.
-- Папки плоские; вложенных папок нет. Прямого переноса шаблона между областями нет — создайте копию или новый шаблон в нужной области.
-- «Сгенерировать» использует модель текущего диалога; это расходует токены и передаёт текст туда же, куда уходят обычные сообщения DSH. Запрос в историю переписки не добавляется.
-- В историю ручных отправок попадает только прямой клик по названию шаблона. Текст, вставленный через «Вставить в поле ввода», после правки и обычной отправки считается сообщением пользователя.
+- Injections do not run while DSH is closed. On the next start, a repeating rule does not send a burst of missed messages; it moves to the next future occurrence. A one-off rule whose deadline is more than 90 seconds in the past is marked as missed; if DSH starts within 90 seconds after the deadline, sending still occurs.
+- Delivery is **at-most-once**: there is no automatic retry. If the DSH process crashes between advancing the rule and the agent accepting the message, that occurrence can be lost.
+- If a daily time falls into a spring-forward DST gap, it moves forward to the nearest valid local time.
+- An active rule cannot be edited in place: cancel it first, then create a new one.
+- A template can have only one rule per chat. The same template can have a separate rule in another chat.
+- Folders are flat: there are no nested folders. Templates cannot be moved directly between scopes — create a copy or a new template in the desired scope.
+- **Generate** uses the chat's current model; it consumes tokens and sends the text to the same destination as ordinary DSH messages. The request is not added to the chat history.
+- Only a direct click on a template title is recorded as a manual send in History. Text inserted through **Insert into message field** is treated as a user message after editing and sending.
 
-## Приватность и ограничения
+## Privacy and limitations
 
-- Плагин работает локально внутри DSH: у него нет собственного сервера, телеметрии или внешних запросов к сторонним API. Сообщения и запрос генерации названия уходят через штатный механизм DSH выбранной модели.
-- Автоматическая инъекция может запустить агента без вашего участия. Используйте правила только в диалогах, где агенту разрешено то, что вы готовы позволить без присмотра.
-- История хранится локально в профиле DSH, пока вы не очистите её в настройках; сохраняются последние 2000 записей.
-- Шаблоны, папки и инъекции привязаны к профилю DSH и не синхронизируются между компьютерами.
-- Данные плагина лежат в домене хранения `proteinj` (таблицы `folders`, `templates`, `rules`, `history`, `settings`). В стандартном JSON-хранилище DSH это отдельный файл `proteinj.json`. Удаление плагина не удаляет его данные автоматически.
-- Выбор «скрыть время» хранится в `localStorage` браузера, отдельно от профиля DSH.
+- The plugin runs locally inside DSH: it has no own server, telemetry or external API requests. Messages and title-generation requests go through DSH's normal channel to the selected model.
+- An automatic injection can start an agent without your involvement. Use rules only in chats where the agent is allowed to do what you are comfortable allowing unattended.
+- History is stored locally in the DSH profile until you clear it in Settings; the latest 2000 entries are kept.
+- Templates, folders and injections belong to the DSH profile and are not synchronized between computers.
+- Plugin data lives in the `proteinj` storage domain (tables `folders`, `templates`, `rules`, `history`, `settings`). In the standard DSH JSON storage this is a separate `proteinj.json` file. Removing the plugin does not delete its data automatically.
+- The “hide time” preference is stored in browser `localStorage`, separately from the DSH profile.
 
-## Разработка
+## Development
 
 ```sh
 npm ci
-npm run build   # пересобрать client/client.js после изменений в client/src
-npm run check   # node --check для серверной и собранной клиентской частей
-npm test        # тесты времени, локализации и шагового прогресса
+npm run build   # rebuild client/client.js after changing client/src
+npm run check   # node --check for the host side and the built client
+npm test        # time, localization and step-progress tests
 ```
 
-`client/client.js` — сгенерированный бандл, его не редактируют вручную. Сборка использует esbuild; React предоставляет DSH.
+`client/client.js` is a generated bundle and must not be edited by hand. The build uses esbuild; React is provided by DSH.
 
-- `index.js` — серверная часть: хранилище `storageDomain`, HTTP-мост для интерфейса, планировщик инъекций, учёт ходов, история и генерация названия.
-- `lib/time.js` — расчёт времени, часовых поясов и расписаний.
-- `client/src/` — исходники интерфейса на React/JSX; точка входа — `main.jsx`.
-- `scripts/build-client.mjs` — сборка клиентской части через esbuild.
-- `test/time.test.mjs` — тесты расчёта времени; `test/i18n.test.mjs` — словари и плюрализация; `test/progress.test.mjs` — шаговый прогресс.
-- `locale/en.json`, `locale/ru.json` — локализованные метаданные плагина для DSH.
-- `cordis.patch.yml` — bundle-манифест для DSH.
-- `.github/workflows/ci.yml` — CI на Node.js 22 и 24: сборка, проверка синхронизации бандла, `npm run check` и `npm test`.
+- `index.js` — host side: `storageDomain` storage, HTTP bridge for the UI, injection scheduler, turn accounting, history, and title generation.
+- `lib/time.js` — time-zone and schedule calculations.
+- `client/src/` — React/JSX UI sources; the entry point is `main.jsx`.
+- `scripts/build-client.mjs` — client build with esbuild.
+- `test/time.test.mjs` — schedule calculation tests; `test/i18n.test.mjs` — dictionaries and pluralization; `test/progress.test.mjs` — step progress.
+- `locale/en.json`, `locale/ru.json` — localized plugin metadata for DSH.
+- `cordis.patch.yml` — the DSH bundle manifest.
+- `.github/workflows/ci.yml` — CI on Node.js 22 and 24: build, bundle-sync check, `npm run check`, and `npm test`.
 
-Перед PR запустите `npm run check` и `npm test`. Описание идей и найденных проблем приветствуется в GitHub Issues.
+Run `npm run check` and `npm test` before a PR. Bug reports and ideas are welcome in GitHub Issues.
 
-## Лицензия
+## License
 
-MIT © 2026 PROTEINJ contributors. См. [LICENSE](LICENSE).
+MIT © 2026 PROTEINJ contributors. See [LICENSE](LICENSE).
