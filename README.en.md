@@ -9,7 +9,7 @@
 [Русский](README.md) · **English**
 
 <p align="center">
-  <img src="docs/screenshot-menu.png" width="430" alt="PROTEINJ menu: Global, Workspace and Session scopes, a template folder, favorites, active injections, history and settings">
+  <img src="docs/02-templates-menu.jpg" width="430" alt="PROTEINJ menu: Global, Workspace and Session scopes, a template folder, favorites, active injections, history and settings">
 </p>
 <p align="center"><sub>The Templates menu: scopes, folders, favorites and quick access to injections.</sub></p>
 
@@ -17,7 +17,7 @@ PROTEINJ adds a **Templates** button beside the message field. A template can be
 
 > A community-made, unofficial open-source plugin, not affiliated with DeepSeek. Read [Privacy and limitations](#privacy-and-limitations) before using automatic injections.
 
-**Sections:** [Features](#features) · [Installation](#installation) · [How to use](#how-to-use) · [Countdown and controls](#countdown-card-and-controls) · [Limitations](#privacy-and-limitations) · [Development](#development) · [License](#license)
+**Sections:** [Screenshots](#screenshots) · [Features](#features) · [Installation](#installation) · [How to use](#how-to-use) · [Countdown and controls](#countdown-card-and-controls) · [Limitations](#privacy-and-limitations) · [Development](#development) · [License](#license)
 
 ## Quick start
 
@@ -25,6 +25,43 @@ PROTEINJ adds a **Templates** button beside the message field. A template can be
 2. Click **Templates** above the message field and create a template or open an existing one.
 3. Click the calendar icon on the template, choose a schedule, and save it.
 4. A countdown card appears above the message field. Control the injection from that card.
+
+## Screenshots
+
+<p align="center"><sub>DSH dark theme, Russian UI. Red arrows indicate the relevant controls.</sub></p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/01-templates-button.jpg" width="360" alt="Templates button above the message field"><br>
+      <sub><b>1.</b> The Templates button above the message field.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/02-templates-menu.jpg" width="360" alt="Templates menu: scopes, folders and favorites"><br>
+      <sub><b>2.</b> The menu: scopes, folders and favorites.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/03-active-injections.jpg" width="360" alt="Expanded list of active injections in the chat"><br>
+      <sub><b>3.</b> Active injections: the rules of this chat.</sub>
+    </td>
+    <td align="center">
+      <img src="docs/04-history.jpg" width="360" alt="Quick history of recent sends in the plugin menu"><br>
+      <sub><b>4.</b> Quick history of recent sends.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/05-injection-controls.jpg" width="360" alt="Injection controls: send now, pause, reset, skip and cancel"><br>
+      <sub><b>5.</b> Injection controls: send now, pause, reset, skip and cancel.</sub>
+    </td>
+    <td align="center">
+      <img src="docs/06-injected-message.jpg" width="360" alt="A message sent by an injection with the PROTEINJ badge"><br>
+      <sub><b>6.</b> A message sent by an injection with the PROTEINJ badge.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Features
 
